@@ -13,6 +13,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with: {channel: stable, cache: true}
+      # Generate Flutter's web runner; this repository initially contained only Dart app sources.
+      - name: Generate web platform project
+        run: flutter create --platforms=web --org com.kennedyblip .
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
