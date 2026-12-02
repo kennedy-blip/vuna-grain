@@ -16,6 +16,9 @@ jobs:
       # Generate Flutter's web runner; this repository initially contained only Dart app sources.
       - name: Generate web platform project
         run: flutter create --platforms=web --org com.kennedyblip .
+      # flutter create adds a stock widget_test.dart that targets a template app, not VunaGrain.
+      - name: Remove generated template test
+        run: rm -f test/widget_test.dart
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
