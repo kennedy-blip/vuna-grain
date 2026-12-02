@@ -11,7 +11,7 @@ class GrainEngine {
  final target=targetMoisture??targets[grain]!;
  if(!target.isFinite||target<=0||target>=wetMoisture)throw ArgumentError('Target must be lower than current moisture.');
  if(temperatureC < -10||temperatureC>60||relativeHumidity<0||relativeHumidity>100)throw ArgumentError('Check temperature and humidity ranges.');
- final dry=wetWeightKg*(100-wetMoisture)/(100-target),loss=math.max(0,wetWeightKg-dry);
+ final dry=wetWeightKg*(100-wetMoisture)/(100-target),loss=math.max(0.0,wetWeightKg-dry);
  final base=switch(method){DryingMethod.sun=>2.2,DryingMethod.shade=>.8,DryingMethod.solar=>1.7,DryingMethod.mechanical=>4.0};
  final rate=base*(.55+(temperatureC-15)/35).clamp(.35,1.45)*(1.35-relativeHumidity/100).clamp(.35,1.15);
  final risk=target<=targets[grain]!?StorageRisk.safe:target<=targets[grain]!+1.5?StorageRisk.caution:StorageRisk.high;
