@@ -4,6 +4,7 @@ import 'package:vuna_grain/screens/drying_calc_screen.dart';
 import 'package:vuna_grain/screens/grain_lots_screen.dart';
 import 'package:vuna_grain/screens/dispatches_screen.dart';
 import 'package:vuna_grain/screens/settings_screen.dart';
+import 'package:vuna_grain/screens/home_beacon_screen.dart';
 
 class AppShell extends StatefulWidget {
   const AppShell({super.key, required this.store});
@@ -23,9 +24,17 @@ class _AppShellState extends State<AppShell> {
       0 => DryingCalcScreen(store: widget.store),
       1 => GrainLotsScreen(store: widget.store),
       2 => DispatchesScreen(store: widget.store),
+      3 => const HomeBeaconScreen(),
       _ => SettingsScreen(store: widget.store),
     };
     final wide = MediaQuery.sizeOf(context).width > 850;
+    const destinations = [
+      NavigationDestination(icon: Icon(Icons.calculate), label: 'Drying Calc'),
+      NavigationDestination(icon: Icon(Icons.grain), label: 'Grain Lots'),
+      NavigationDestination(icon: Icon(Icons.local_shipping), label: 'Dispatches'),
+      NavigationDestination(icon: Icon(Icons.campaign_outlined), label: 'Beacon'),
+      NavigationDestination(icon: Icon(Icons.settings), label: 'Settings'),
+    ];
 
     return Scaffold(
       appBar: AppBar(
@@ -45,22 +54,11 @@ class _AppShellState extends State<AppShell> {
               onDestinationSelected: (value) => setState(() => i = value),
               labelType: NavigationRailLabelType.all,
               destinations: const [
-                NavigationRailDestination(
-                  icon: Icon(Icons.calculate),
-                  label: Text('Drying Calc'),
-                ),
-                NavigationRailDestination(
-                  icon: Icon(Icons.grain),
-                  label: Text('Grain Lots'),
-                ),
-                NavigationRailDestination(
-                  icon: Icon(Icons.local_shipping),
-                  label: Text('Dispatches'),
-                ),
-                NavigationRailDestination(
-                  icon: Icon(Icons.settings),
-                  label: Text('Settings'),
-                ),
+                NavigationRailDestination(icon: Icon(Icons.calculate), label: Text('Drying Calc')),
+                NavigationRailDestination(icon: Icon(Icons.grain), label: Text('Grain Lots')),
+                NavigationRailDestination(icon: Icon(Icons.local_shipping), label: Text('Dispatches')),
+                NavigationRailDestination(icon: Icon(Icons.campaign_outlined), label: Text('Beacon')),
+                NavigationRailDestination(icon: Icon(Icons.settings), label: Text('Settings')),
               ],
             ),
           Expanded(
@@ -76,24 +74,7 @@ class _AppShellState extends State<AppShell> {
           : NavigationBar(
               selectedIndex: i,
               onDestinationSelected: (value) => setState(() => i = value),
-              destinations: const [
-                NavigationDestination(
-                  icon: Icon(Icons.calculate),
-                  label: 'Drying Calc',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.grain),
-                  label: 'Grain Lots',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.local_shipping),
-                  label: 'Dispatches',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.settings),
-                  label: 'Settings',
-                ),
-              ],
+              destinations: destinations,
             ),
     );
   }
